@@ -1,0 +1,73 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: blog-api\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-15 00:00+0000\n"
+"PO-Revision-Date: 2026-03-15 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "preferred language"
+msgstr "предпочитаемый язык"
+
+msgid "timezone"
+msgstr "часовой пояс"
+
+msgid "Language updated successfully."
+msgstr "Язык успешно обновлён."
+
+msgid "Timezone updated successfully."
+msgstr "Часовой пояс успешно обновлён."
+
+msgid "Unsupported language."
+msgstr "Неподдерживаемый язык."
+
+msgid "Invalid timezone. Use a valid IANA timezone identifier."
+msgstr "Некорректный часовой пояс. Используйте корректный IANA идентификатор часового пояса."
+
+msgid "Welcome to the blog!"
+msgstr "Добро пожаловать в блог!"
+
+msgid "Thank you for registering in our blog."
+msgstr "Спасибо за регистрацию в нашем блоге."
+
+msgid "We are glad to have you with us."
+msgstr "Мы рады видеть вас с нами."
+
+msgid "This field is required."
+msgstr "Это поле обязательно."
+
+msgid "title"
+msgstr "заголовок"
+
+msgid "content"
+msgstr "содержимое"
+
+msgid "created at"
+msgstr "создано"
+
+msgid "updated at"
+msgstr "обновлено"
+
+msgid "category"
+msgstr "категория"
+
+msgid "categories"
+msgstr "категории"
+
+msgid "slug"
+msgstr "слаг"
+
+msgid "name in English"
+msgstr "название на английском"
+
+msgid "name in Russian"
+msgstr "название на русском"
+
+msgid "name in Kazakh"
+msgstr "название на казахском"

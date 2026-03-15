@@ -1,0 +1,13 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: blog-api\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Language updated successfully."
+msgstr "Language updated successfully."
+
+msgid "Timezone updated successfully."
+msgstr "Timezone updated successfully."

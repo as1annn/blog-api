@@ -1,0 +1,7 @@
+{% load i18n %}
+{% blocktranslate with username=user.username %}
+Hello, {{ username }}!
+{% endblocktranslate %}
+
+{% translate "Thank you for registering in our blog." %}
+{% translate "We are glad to have you with us." %}

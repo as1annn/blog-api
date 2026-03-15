@@ -1,12 +1,28 @@
-from __future__ import annotations
-from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
-class Post(models.Model):
-    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="posts")
-    title = models.CharField(max_length=200)
-    body = models.TextField()
-    created_at = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self) -> str:
-        return self.title
+class Category(models.Model):
+    slug = models.SlugField(unique=True, verbose_name=_("slug"))
+
+    name_en = models.CharField(
+        max_length=255,
+        verbose_name=_("name in English")
+    )
+
+    name_ru = models.CharField(
+        max_length=255,
+        verbose_name=_("name in Russian")
+    )
+
+    name_kk = models.CharField(
+        max_length=255,
+        verbose_name=_("name in Kazakh")
+    )
+
+    class Meta:
+        verbose_name = _("category")
+        verbose_name_plural = _("categories")
+
+    def __str__(self):
+        return self.name_en

@@ -12,6 +12,8 @@ LOG_DIR = os.getenv("LOG_DIR", "logs")
 
 
 
+
+
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
@@ -44,7 +46,8 @@ INSTALLED_APPS = [
     # local apps (лежит в apps/)
     "apps.users",
     "apps.blog",
-
+    "apps.core"
+    "apps.core.apps.CoreConfig",
 
     # django
     "django.contrib.admin",
@@ -54,6 +57,8 @@ INSTALLED_APPS = [
     "django.contrib.messages",
      "django_extensions",
     "django.contrib.staticfiles",
+    "drf_spectacular",
+
 ]
 
 MIDDLEWARE = [
@@ -63,7 +68,15 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "apps.core.middleware.UserLocaleMiddleware"
 ]
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": "redis://127.0.0.1:6379/1",
+    }
+}
 
 ROOT_URLCONF = "settings.urls"
 WSGI_APPLICATION = "settings.wsgi.application"
@@ -92,6 +105,16 @@ TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 
+LANGUAGES = [
+    ("en-US", "English"),
+    ("ru", "Russian"),
+    ("kk","Kazakh"),
+]
+
+LOCALE_PATHS = (
+    BASE_DIR / "locale",
+)
+
 STATIC_URL = "static/"
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
@@ -106,4 +129,23 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+DEFAULT_FROM_EMAIL = "blog_api.local"
+
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Blog API",
+    "DESCRIPTION": "Blog API",
+    "VERSION": "2.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "TAGS": [
+        {"name":"Auth"},
+        {"name":"Posts"},
+        {"name":"Comments"},
+        {"name":"Stats"},
+    ],
+
 }

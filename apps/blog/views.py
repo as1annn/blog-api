@@ -9,7 +9,7 @@ from rest_framework.response import Response
 from .models import Post
 from .serializers import PostSerializer
 from .permissions import IsOwnerOrReadOnly
-
+from drf_spectacular.utils import extend_schema, OpenApiExample, OpenApiResponse
 logger = logging.getLogger(__name__)
 
 POSTS_LIST_CACHE_KEY = "posts:list:v1"
@@ -53,3 +53,92 @@ class PostViewSet(viewsets.ModelViewSet):
         instance.delete()
         cache.delete(POSTS_LIST_CACHE_KEY)
         logger.info("posts.delete", extra={"post_id": post_id, "user_id": self.request.user.id})
+
+        @extend_schema(
+            tags=["Auth"],
+            summary="Update timezone",
+            description=(
+                    "Updates the authenticated user's timezone. "
+                    "Timezone must be a valid IANA timezone identifier."
+            ),
+            request=UpdateTimezoneSerializer,
+            responses={
+                200: OpenApiResponse(description="Timezone updated successfully"),
+                400: OpenApiResponse(description="Validation error"),
+                401: OpenApiResponse(description="Authentication required"),
+                403: OpenApiResponse(description="Forbidden"),
+                429: OpenApiResponse(description="Too many requests"),
+            },
+            examples=[
+                OpenApiExample(
+                    "Request example",
+                    value={"timezone": "Asia/Almaty"},
+                    request_only=True,
+                ),
+                OpenApiExample(
+                    "Response example",
+                    value={"detail": "Timezone updated successfully."},
+                    response_only=True,
+                ),
+            ],
+        )
+        class UpdateTimezoneView(generics.GenericAPIView):
+            User = get_user_model()
+
+            class StatsView(APIView):
+                permission_classes = [AllowAny]
+
+                async def get_blog_counts(self):
+                    total_posts = await sync_to_async(Post.objects.count)()
+                    total_comments = await sync_to_async(Comment.objects.count)()
+                    total_users = await sync_to_async(User.objects.count)()
+
+                    return {
+                        "total_posts": total_posts,
+                        "total_comments": total_comments,
+                        "total_users": total_users,
+                    }
+
+                async def fetch_exchange_rates(self, client):
+                    response = await client.get("https://open.er-api.com/v6/latest/USD", timeout=10.0)
+                    response.raise_for_status()
+                    data = response.json()
+                    rates = data.get("rates", {})
+
+                    return {
+                        "KZT": rates.get("KZT"),
+                        "RUB": rates.get("RUB"),
+                        "EUR": rates.get("EUR"),
+                    }
+
+                async def fetch_current_time(self, client):
+                    response = await client.get(
+                        "https://timeapi.io/api/time/current/zone?timeZone=Asia/Almaty",
+                        timeout=10.0,
+                    )
+                    response.raise_for_status()
+                    data = response.json()
+                    return data.get("dateTime")
+
+                async def get(self, request, *args, **kwargs):
+                    # Async is used because this endpoint waits for multiple independent
+                    # I/O operations. A synchronous implementation would call the external
+                    # APIs one after another and increase total response time.
+                    async with httpx.AsyncClient() as client:
+                        blog_task = self.get_blog_counts()
+                        rates_task = self.fetch_exchange_rates(client)
+                        time_task = self.fetch_current_time(client)
+
+                        blog, exchange_rates, current_time = await asyncio.gather(
+                            blog_task,
+                            rates_task,
+                            time_task,
+                        )
+
+                    return Response(
+                        {
+                            "blog": blog,
+                            "exchange_rates": exchange_rates,
+                            "current_time": current_time,
+                        }
+                    )

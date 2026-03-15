@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin, BaseUserManager
+from django.core.exceptions import ValidationError
 from django.db import models
 
 
@@ -20,6 +21,13 @@ class UserManager(BaseUserManager):
         extra.setdefault("is_active", True)
         return self.create_user(email, password, **extra)
 
+from zoneinfo import available_timezones
+from django.core.exceptions import ValidationError
+from django.utils.translation import gettext_lazy as _
+def validate_timezone(value):
+    if value not in available_timezones():
+        raise ValidationError()
+
 
 class User(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField(unique=True)
@@ -36,3 +44,19 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self) -> str:
         return self.email
+
+    prefered_languages = models.CharField(
+        max_length=100,
+        choices=[
+            ("en", "English"),
+            ("ru", "Russian"),
+            ("kk","Kazakh")
+        ],
+        default="en",
+        verbose_name="Language",
+    )
+    timezone = models.CharField(
+        max_length=100,
+        default="UTC",
+        verbose_name=("Timezone"),
+    )
