@@ -9,6 +9,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 LOG_DIR = os.getenv("LOG_DIR", "logs")
+APPEND_SLASH = True
 
 
 
@@ -44,6 +45,9 @@ INSTALLED_APPS = [
     # local apps (лежит в apps/)
     "apps.users",
     "apps.blog",
+    "apps.notifications",
+    "channels",
+    "daphne",
 
 
     # django
@@ -107,3 +111,18 @@ REST_FRAMEWORK = {
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
 }
+
+
+ASGI_APPLICATION = "settings.asgi.application"
+
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {
+            "hosts": [os.environ.get("BLOG_REDIS_URL", "redis://127.0.0.1:6379/0")],
+        },
+    }
+}
+
+CELERY_BROKER_URL = os.environ.get("BLOG_CELERY_BROKER_URL", "redis://127.0.0.1:6379/1")
+CELERY_RESULT_BACKEND = os.environ.get("BLOG_CELERY_BROKER_URL", "redis://127.0.0.1:6379/1")
