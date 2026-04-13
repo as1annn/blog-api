@@ -4,7 +4,7 @@ from celery import shared_task
 from django.utils import timezone
 from datetime import timedelta
 
-from blog.models import Post
+from apps.blog.models import Comment
 
 
 @shared_task(autoretry_for=(Exception,),retry_backoff=True, max_retries=3)

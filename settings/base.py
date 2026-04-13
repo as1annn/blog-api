@@ -18,17 +18,12 @@ LOGGING = {
     "disable_existing_loggers": False,
     "handlers": {
         "console": {"class": "logging.StreamHandler"},
-        "file": {
-            "class": "logging.FileHandler",
-            "filename": f"{LOG_DIR}/app.log",
-        },
     },
     "root": {
-        "handlers": ["console", "file"],
+        "handlers": ["console"],
         "level": os.getenv("LOG_LEVEL", "INFO"),
     },
 }
-
 
 
 # SECURITY
