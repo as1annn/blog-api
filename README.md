@@ -185,7 +185,19 @@ docs/erd.png
 - [x] Requirements split
 
 ---
-
+# 1.nginx answer
+curl -I <a href="http://localhost/admin/login/
+# 2.cache
+curl -I <a href="http://localhost/static/admin/css/base.css"
+# 3.API works
+curl <a href="http://localhost/api/posts/"
+# 4.web nginx
+docker compose stop web
+curl -I <a href="http://localhost/api/posts/
+docker compose start web
+# 5.8000 close
+# 6. Websocket
+ws://localhost/ws/posts/<existing-slug>/comments/?token=<jwt>
 ## Автор
 
 Aslan

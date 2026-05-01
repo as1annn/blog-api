@@ -12,7 +12,7 @@ RUN pip install --no-cache-dir -r requirements/base.txt
 
 COPY . .
 
-RUN mkdir -p /app/db && useradd -m appuser && chown -R appuser /app
+RUN mkdir -p /app/db /app/staticfiles /app/media && useradd -m appuser && chown -R appuser /app
 USER appuser
 
 ENTRYPOINT ["scripts/entrypoint.sh"]
